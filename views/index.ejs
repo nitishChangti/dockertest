@@ -12,8 +12,8 @@
 <body>
   <h1>My Blog</h1>
 
-  <% if (posts && posts.length) { %>
-    <% posts.forEach(function(post) { %>
+  <% if (blogs && blogs.length) { %>
+    <% blogs.forEach(function(post) { %>
       <article>
         <h2><%= post.title %></h2>
         <% if (post.createdAt) { 
@@ -23,7 +23,7 @@
             <small><%= date.toLocaleDateString() %></small>
           <% } %>
         <% } %>
-        <p><%= post.content %></p>
+        <p><%= post.description %></p>
       </article>
     <% }); %>
   <% } else { %>
