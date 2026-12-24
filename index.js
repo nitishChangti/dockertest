@@ -13,14 +13,14 @@ app.set("views", path.join(__dirname, "views"));
 
 app.get("/", async (_req, res) => {
     try {
-        // const [rows] = await pool.query(
-        //     "SELECT title, description FROM blogs"
-        // );
-        const rows = [
-            { title: "Blog Post 1", content: "This is the content of blog post 1.", createdAt: "2023-08-01" },
-            { title: "Blog Post 2", content: "This is the content of blog post 2.", createdAt: "2023-08-02" },
-            { title: "Blog Post 3", content: "This is the content of blog post 3.", createdAt: null }
-        ];
+        const [rows] = await pool.query(
+            "SELECT title, description FROM blogs"
+        );
+        // const rows = [
+        //     { title: "Blog Post 1", content: "This is the content of blog post 1.", createdAt: "2023-08-01" },
+        //     { title: "Blog Post 2", content: "This is the content of blog post 2.", createdAt: "2023-08-02" },
+        //     { title: "Blog Post 3", content: "This is the content of blog post 3.", createdAt: null }
+        // ];
 
         res.render("index", { blogs: rows }, (error, html) => {
             if (error) {
